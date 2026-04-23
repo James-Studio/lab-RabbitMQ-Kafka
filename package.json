@@ -1,0 +1,28 @@
+{
+  "name": "rabbitmq-kafka-mvp-lab",
+  "version": "0.1.0",
+  "description": "Minimal viable lab comparing RabbitMQ and Kafka messaging patterns.",
+  "type": "module",
+  "scripts": {
+    "rabbit:produce": "node src/rabbitmq-producer.js",
+    "rabbit:consume": "node src/rabbitmq-consumer.js",
+    "kafka:produce": "node src/kafka-producer.js",
+    "kafka:consume": "node src/kafka-consumer.js",
+    "bench:rabbit": "node src/benchmark.js rabbit",
+    "bench:kafka": "node src/benchmark.js kafka",
+    "lint": "node --check src/*.js"
+  },
+  "keywords": [
+    "rabbitmq",
+    "kafka",
+    "messaging",
+    "lab",
+    "mvp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "amqplib": "^0.10.4",
+    "kafkajs": "^2.2.4"
+  }
+}
