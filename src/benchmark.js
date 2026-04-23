@@ -1,6 +1,7 @@
 import amqp from 'amqplib';
-import { Kafka } from 'kafkajs';
+import { Kafka, Partitioners } from 'kafkajs';
 import { createMessage, kafkaConfig, messageCount, rabbitConfig } from './config.js';
+import { ensureKafkaTopic } from './kafka-topic.js';
 
 const target = process.argv[2];
 const count = messageCount(1000);
@@ -36,7 +37,8 @@ async function benchmarkRabbit() {
 
 async function benchmarkKafka() {
   const kafka = new Kafka({ clientId: 'lab-benchmark', brokers: kafkaConfig.brokers });
-  const producer = kafka.producer();
+  const producer = kafka.producer({ createPartitioner: Partitioners.LegacyPartitioner });
+  await ensureKafkaTopic(kafka, kafkaConfig.topic);
   await producer.connect();
 
   const messages = Array.from({ length: count }, (_, index) => {

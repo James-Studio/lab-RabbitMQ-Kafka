@@ -1,9 +1,11 @@
 import { Kafka } from 'kafkajs';
 import { kafkaConfig } from './config.js';
+import { ensureKafkaTopic } from './kafka-topic.js';
 
 const kafka = new Kafka({ clientId: 'lab-consumer', brokers: kafkaConfig.brokers });
 const consumer = kafka.consumer({ groupId: kafkaConfig.groupId });
 
+await ensureKafkaTopic(kafka, kafkaConfig.topic);
 await consumer.connect();
 await consumer.subscribe({ topic: kafkaConfig.topic, fromBeginning: true });
 
